@@ -25,10 +25,10 @@ public class CaptureService : Service
         StartForeground(1, CriarNotificacao(), ForegroundService.TypeMediaProjection);
 
         var code = intent!.GetIntExtra("code", 0);
-        var data = (Intent)intent.GetParcelableExtra("data")!;
+        var data = (Intent)intent.GetParcelableExtra("data", Java.Lang.Class.FromType(typeof(Intent)))!;
         var mpm = (MediaProjectionManager)GetSystemService(MediaProjectionService)!;
         _projection = mpm.GetMediaProjection(code, data)!;
-        _projection.RegisterCallback(new StopCb(this), null); // obrigatório no Android 14+
+        _projection.RegisterCallback(new StopCb(this), null); // obrigatório no Android 14+, inofensivo no 13
 
         _wm = GetSystemService(WindowService)!.JavaCast<IWindowManager>();
         var b = _wm.CurrentWindowMetrics.Bounds;
