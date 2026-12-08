@@ -5,6 +5,7 @@ using Android.Graphics;
 using Android.Hardware.Display;
 using Android.Media.Projection;
 using Android.Opengl;
+using Android.Runtime;
 using Android.OS;
 using Android.Views;
 
@@ -37,7 +38,7 @@ public class CaptureService : Service
 
         var renderer = new Renderer(w, h, surface =>
             _display = _projection!.CreateVirtualDisplay("macho", w, h, dpi,
-                VirtualDisplayFlags.AutoMirror, surface, null, null));
+                (DisplayFlags)(int)VirtualDisplayFlags.AutoMirror, surface, null, null));
 
         _view = new GLSurfaceView(this);
         _view.SetEGLContextClientVersion(2);

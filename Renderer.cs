@@ -110,7 +110,7 @@ void main(){
         GLES20.GlUniformMatrix4fv(GLES20.GlGetUniformLocation(_prog, "uST"), 1, false, _m, 0);
         GLES20.GlUniform2f(GLES20.GlGetUniformLocation(_prog, "uTexel"), 1f / _w, 1f / _h);
         GLES20.GlUniform2f(GLES20.GlGetUniformLocation(_prog, "uRes"), _w, _h);
-        GLES20.GlUniform1f(GLES20.GlGetUniformLocation(_prog, "uTime"), (Environment.TickCount % 100000) / 1000f);
+        GLES20.GlUniform1f(GLES20.GlGetUniformLocation(_prog, "uTime"), (System.Environment.TickCount % 100000) / 1000f);
 
         int aPos = GLES20.GlGetAttribLocation(_prog, "aPos");
         int aTex = GLES20.GlGetAttribLocation(_prog, "aTex");
